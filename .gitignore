@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════
+#  AI Employee Vault — Security Gitignore
+# ═══════════════════════════════════════════
+
+# Credentials & Tokens (NEVER commit)
+credentials.json
+token.json
+calendar_token.json
+linkedin_token.json
+meta_token.json
+twitter_config.json
+linkedin_config.json
+meta_config.json
+wa_config.json
+odoo_config.json
+gemini_config.json
+
+# Runtime data logs (JSON)
+post_log.json
+wa_log.json
+
+# Large binaries
+*.deb
+*.tar.gz
+
+# Environment files
+.env
+.env.*
+
+# Obsidian internals
+.obsidian/
+
+# Logs (runtime data, not source)
+Logs/
+*.log
+watchers/*.log
+
+# Runtime queues (transient state)
+Needs_Action/
+Pending_Approval/
+Approved/
+Rejected/
+Inbox/
+Done/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
