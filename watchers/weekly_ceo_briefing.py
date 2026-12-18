@@ -584,7 +584,7 @@ avg_score: {avg_score}
 
 | Platform | Calls |
 |---|---|
-{ai_rows if ai_rows else '| (no AI calls) | — |\n'}
+{ai_rows if ai_rows else '| (no AI calls) | - |' + chr(10)}
 **Total:** {ai_calls} calls | **Success Rate:** {round(ai_ok / ai_calls * 100, 1) if ai_calls > 0 else 100}%
 
 ---
