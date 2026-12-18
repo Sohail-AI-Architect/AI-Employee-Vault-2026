@@ -1,10 +1,10 @@
-"""
-AI Engine — Centralized Gemini 2.5 Flash integration for all watchers.
+﻿"""
+AI Engine â€” Centralized Gemini 2.5 Flash integration for all watchers.
 Imported by draft_generator, linkedin_auto_poster, meta_social_poster,
 whatsapp_watcher, and main_poster.
 
 All public functions return (text, is_ai_bool).
-Returns (None, False) on any failure — caller falls back to templates.
+Returns (None, False) on any failure â€” caller falls back to templates.
 
 Free Tier Limits (Gemini 2.5 Flash): 10 RPM / 250 RPD.
 Includes retry-with-backoff for transient 429 errors.
@@ -38,7 +38,7 @@ SYSTEM_PROMPT = (
     "Sign off as 'Sohail' when writing emails or messages."
 )
 
-# ── Rate Limiter (thread-safe sliding window + daily counter) ──
+# â”€â”€ Rate Limiter (thread-safe sliding window + daily counter) â”€â”€
 
 _call_times = []
 _daily_count = 0
@@ -60,14 +60,14 @@ def _check_rate_limit(max_rpm: int, max_rpd: int = 250) -> bool:
 
         # Check daily limit (Free tier: 250 RPD)
         if _daily_count >= max_rpd:
-            logging.warning(f"Daily limit reached ({max_rpd} RPD) — falling back to template")
+            logging.warning(f"Daily limit reached ({max_rpd} RPD) â€” falling back to template")
             return False
 
         # Check per-minute limit (sliding window)
         while _call_times and _call_times[0] < now - 60:
             _call_times.pop(0)
         if len(_call_times) >= max_rpm:
-            logging.warning(f"Rate limit reached ({max_rpm} RPM) — falling back to template")
+            logging.warning(f"Rate limit reached ({max_rpm} RPM) â€” falling back to template")
             return False
 
         _call_times.append(now)
@@ -75,7 +75,7 @@ def _check_rate_limit(max_rpm: int, max_rpd: int = 250) -> bool:
         return True
 
 
-# ── Config Loading ─────────────────────────────────────────────
+# â”€â”€ Config Loading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def load_config() -> dict:
     """Load gemini_config.json. Returns None if missing, disabled, or no key."""
@@ -92,7 +92,7 @@ def load_config() -> dict:
         return None
 
 
-# ── Gemini API Call (with retry-on-429) ────────────────────────
+# â”€â”€ Gemini API Call (with retry-on-429) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _call_gemini(prompt: str, platform: str, config: dict) -> str:
     """POST to Gemini REST API with retry-on-429. Returns text or None."""
@@ -124,11 +124,11 @@ def _call_gemini(prompt: str, platform: str, config: dict) -> str:
             if resp.status_code == 429:
                 if attempt < MAX_RETRIES:
                     wait = RETRY_BACKOFF_SECONDS[attempt]
-                    logging.warning(f"Gemini 429 (attempt {attempt + 1}/{MAX_RETRIES + 1}) — retrying in {wait}s")
+                    logging.warning(f"Gemini 429 (attempt {attempt + 1}/{MAX_RETRIES + 1}) â€” retrying in {wait}s")
                     time.sleep(wait)
                     continue
                 else:
-                    logging.error(f"Gemini 429 after {MAX_RETRIES + 1} attempts — giving up")
+                    logging.error(f"Gemini 429 after {MAX_RETRIES + 1} attempts â€” giving up")
                     _log_call(platform, prompt[:80], "ERROR", f"HTTP 429 after {MAX_RETRIES + 1} retries")
                     return None
 
@@ -167,7 +167,7 @@ def _call_gemini(prompt: str, platform: str, config: dict) -> str:
     return None
 
 
-# ── Logging ────────────────────────────────────────────────────
+# â”€â”€ Logging â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def _log_call(platform: str, prompt_preview: str, status: str, detail: str):
     """Append to Logs/ai_engine_log.md as markdown table row."""
@@ -195,7 +195,7 @@ def _log_call(platform: str, prompt_preview: str, status: str, detail: str):
         pass  # Never let logging break the caller
 
 
-# ── Public API ─────────────────────────────────────────────────
+# â”€â”€ Public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 def generate_email_reply(sender_name: str, subject: str, snippet: str):
     """Generate an email reply. Returns (text, is_ai_bool)."""
@@ -215,8 +215,8 @@ def generate_email_reply(sender_name: str, subject: str, snippet: str):
         f"- Acknowledge their message\n"
         f"- Provide a helpful, relevant response\n"
         f"- Keep it concise (3-5 sentences)\n"
-        f"- Sign off as 'Sohail' followed by a newline and '— Sent by your AI Employee (Autonomous Loop)'\n"
-        f"- Do NOT include subject line or email headers — just the body text"
+        f"- Sign off as 'Sohail' followed by a newline and 'â€” Sent by your AI Employee (Autonomous Loop)'\n"
+        f"- Do NOT include subject line or email headers â€” just the body text"
     )
 
     text = _call_gemini(prompt, "email", config)
@@ -244,7 +244,7 @@ def generate_linkedin_post(topic: str, content: str, post_type: str):
         f"- Add 3-5 relevant hashtags at the end\n"
         f"- Keep it under 300 words\n"
         f"- End with a question or call-to-action\n"
-        f"- Do NOT use markdown formatting — plain text only"
+        f"- Do NOT use markdown formatting â€” plain text only"
     )
 
     text = _call_gemini(prompt, "linkedin", config)
@@ -272,7 +272,7 @@ def generate_meta_post(topic: str, content: str, post_type: str):
         f"- Include 4-6 relevant hashtags (always include #SohailAITech)\n"
         f"- Keep it under 250 words\n"
         f"- End with engagement prompt\n"
-        f"- Do NOT use markdown formatting — plain text only"
+        f"- Do NOT use markdown formatting â€” plain text only"
     )
 
     text = _call_gemini(prompt, "meta", config)
@@ -297,9 +297,9 @@ def generate_whatsapp_reply(sender_name: str, sender_phone: str, message_text: s
         f"- Friendly and professional\n"
         f"- Acknowledge their message\n"
         f"- Provide helpful response\n"
-        f"- Keep it short (2-4 sentences) — this is WhatsApp, not email\n"
+        f"- Keep it short (2-4 sentences) â€” this is WhatsApp, not email\n"
         f"- Sign off as 'Sohail (via AI Employee)'\n"
-        f"- Do NOT use markdown — plain text only"
+        f"- Do NOT use markdown â€” plain text only"
     )
 
     text = _call_gemini(prompt, "whatsapp", config)
@@ -323,12 +323,13 @@ def generate_tech_tip_ai():
         f"- Topic: AI automation, Python, productivity, or tech entrepreneurship\n"
         f"- Practical and actionable advice\n"
         f"- 2-3 sentences max\n"
-        f"- Do NOT include hashtags — they will be added separately\n"
+        f"- Do NOT include hashtags â€” they will be added separately\n"
         f"- Do NOT include day name or 'Tip of the Day' prefix\n"
-        f"- Fresh and original — not generic advice"
+        f"- Fresh and original â€” not generic advice"
     )
 
     text = _call_gemini(prompt, "tech_tip", config)
     if text:
         return (text, True)
     return (None, False)
+

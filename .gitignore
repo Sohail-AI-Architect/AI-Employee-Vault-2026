@@ -1,6 +1,6 @@
-# ═══════════════════════════════════════════
-#  AI Employee Vault — Security Gitignore
-# ═══════════════════════════════════════════
+﻿# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+#  AI Employee Vault â€” Security Gitignore
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 # Credentials & Tokens (NEVER commit)
 credentials.json
@@ -26,6 +26,7 @@ wa_log.json
 # Environment files
 .env
 .env.*
+!.env.example
 
 # Obsidian internals
 .obsidian/
@@ -59,3 +60,4 @@ desktop.ini
 
 # Claude Code
 .claude/
+

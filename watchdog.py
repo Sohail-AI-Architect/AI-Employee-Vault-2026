@@ -1,5 +1,5 @@
-"""
-Watchdog Service — Security & Responsible Automation Layer
+﻿"""
+Watchdog Service â€” Security & Responsible Automation Layer
 Monitors all 15 watcher processes and auto-restarts any that go down.
 
 Usage:
@@ -24,9 +24,9 @@ WATCHDOG_LOG = LOGS_DIR / "watchdog_log.md"
 sys.path.insert(0, str(VAULT))
 from audit_logger import log_audit
 
-# ══════════════════════════════════════════════════════════════════
-#  WATCHER REGISTRY — must match start_all_watchers.sh
-# ══════════════════════════════════════════════════════════════════
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+#  WATCHER REGISTRY â€” must match start_all_watchers.sh
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 WATCHERS = [
     {"name": "gmail_watcher", "script": "watchers/gmail_watcher.py", "log": "watchers/gmail_watcher.log"},
@@ -111,7 +111,7 @@ def check_all():
         if is_running(w["script"]):
             continue
 
-        logging.warning(f"DOWN: {w['name']} — attempting restart")
+        logging.warning(f"DOWN: {w['name']} â€” attempting restart")
         success = restart_watcher(w)
         result = "ok" if success else "error"
 
@@ -132,7 +132,7 @@ def check_all():
 def print_status():
     """Print a status table for all 15 watchers."""
     print(f"\n{'='*60}")
-    print(f"  Watchdog Status — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"  Watchdog Status â€” {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*60}")
     print(f"  {'#':<4} {'Watcher':<25} {'Status':<10}")
     print(f"  {'-'*4} {'-'*25} {'-'*10}")
@@ -141,7 +141,7 @@ def print_status():
     for i, w in enumerate(WATCHERS, 1):
         running = is_running(w["script"])
         status = "UP" if running else "DOWN"
-        icon = "✅" if running else "❌"
+        icon = "âœ…" if running else "âŒ"
         if running:
             up_count += 1
         print(f"  {i:<4} {w['name']:<25} {icon} {status}")
@@ -152,7 +152,7 @@ def print_status():
 
 def run_loop():
     """Run the watchdog in a continuous loop (every 60 seconds)."""
-    logging.info("Watchdog service started — checking every 60 seconds")
+    logging.info("Watchdog service started â€” checking every 60 seconds")
     while True:
         check_all()
         # Poll every 30s but only run check_all every 60s
@@ -166,3 +166,4 @@ if __name__ == "__main__":
         check_all()
     else:
         run_loop()
+

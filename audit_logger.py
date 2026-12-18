@@ -1,5 +1,7 @@
-"""
-Audit Logger — Security & Responsible Automation Layer
+﻿"""
+Why: append-only audit records provide a human-reviewable trail for HITL-governed actions.
+
+Audit Logger â€” Security & Responsible Automation Layer
 Writes structured JSONL audit logs with approval tracking fields.
 
 Log location: Logs/YYYY-MM-DD.json (one JSON object per line)
@@ -70,3 +72,4 @@ def log_audit(
     finally:
         fcntl.flock(fd, fcntl.LOCK_UN)
         os.close(fd)
+
