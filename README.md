@@ -1,4 +1,4 @@
-﻿# AI Employee Vault 2026
+# AI Employee Vault 2026
 
 [![CI](https://github.com/Sohail-AI-Architect/AI-Employee-Vault-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/AI-Employee-Vault-2026/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -7,6 +7,12 @@
 [![MCP](https://img.shields.io/badge/Integrations-MCP%20Servers-111827?style=for-the-badge)](#architecture)
 
 An autonomous Python "AI employee" vault that turns incoming work into structured actions through supervised watchers, Gemini-assisted drafting, human-in-the-loop (HITL) approvals, MCP integrations, and append-only audit logging.
+
+## What to try
+
+Follow a sample item from the inbox to the approval step. Review the folder contract before enabling watchers or any external integrations.
+
+[Inspect CI runs](https://github.com/Sohail-AI-Architect/AI-Employee-Vault-2026/actions)
 
 ## What It Solves
 
@@ -76,6 +82,37 @@ The vault uses file-based queues to make state explicit and reviewable:
 7. **`Logs/`** - runtime logs/audit artifacts (local runtime data).
 
 **HITL safety model (why):** autonomous systems should not send emails or publish externally without an explicit human decision. This repo enforces that by separating draft generation from execution: drafts are written for review, and execution watchers consume approved items. Watchdog/audit logs provide visibility when services restart or actions are recorded.
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `VAULT_PATH` | |
+| [.env.example](.env.example) | `GEMINI_API_KEY` | |
+| [.env.example](.env.example) | `GEMINI_MODEL` | |
+| [.env.example](.env.example) | `GEMINI_ENABLED` | |
+| [.env.example](.env.example) | `WHATSAPP_ACCESS_TOKEN` | |
+| [.env.example](.env.example) | `WHATSAPP_PHONE_NUMBER_ID` | |
+| [.env.example](.env.example) | `WHATSAPP_VERIFY_TOKEN` | |
+| [.env.example](.env.example) | `META_APP_ID` | |
+| [.env.example](.env.example) | `META_APP_SECRET` | |
+| [.env.example](.env.example) | `META_ACCESS_TOKEN` | |
+| [.env.example](.env.example) | `LINKEDIN_CLIENT_ID` | |
+| [.env.example](.env.example) | `LINKEDIN_CLIENT_SECRET` | |
+| [.env.example](.env.example) | `LINKEDIN_ACCESS_TOKEN` | |
+| [.env.example](.env.example) | `TWITTER_API_KEY` | |
+| [.env.example](.env.example) | `TWITTER_API_SECRET` | |
+| [.env.example](.env.example) | `TWITTER_ACCESS_TOKEN` | |
+| [.env.example](.env.example) | `TWITTER_ACCESS_TOKEN_SECRET` | |
+| [.env.example](.env.example) | `ODOO_URL` | |
+| [.env.example](.env.example) | `ODOO_DB` | |
+| [.env.example](.env.example) | `ODOO_USERNAME` | |
+| [.env.example](.env.example) | `ODOO_PASSWORD` | |
+
+</details>
 
 ## Quick Start / Setup & Runbook (WSL/Linux)
 
